@@ -1,267 +1,287 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jito Bridge — Bridge Assets to Solana for Jito & JitoSOL</title>
-  <meta name="description" content="Bridge SOL, USDC and ETH onto Solana with a Jito Bridge, then stake with Jito for JitoSOL, trade on Solana DEXs or provide liquidity — see fees, timing and self-custody steps before you sign.">
-  <link rel="canonical" href="https://jito-bridge.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Jito Bridge">
-  <meta property="og:description" content="Bridge SOL, USDC and ETH onto Solana with a Jito Bridge, then stake with Jito for JitoSOL, trade on Solana DEXs or provide liquidity — see fees, timing and self-custody steps before you sign.">
-  <meta property="og:url" content="https://jito-bridge.github.io/">
-  <meta property="og:image" content="https://jito-bridge.github.io/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Jito Bridge">
-  <meta name="twitter:description" content="Bridge SOL, USDC and ETH onto Solana with a Jito Bridge, then stake with Jito for JitoSOL, trade on Solana DEXs or provide liquidity — see fees, timing and self-custody steps before you sign.">
-  <meta name="twitter:image" content="https://jito-bridge.github.io/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jito-bridge.github.io/#website", "url": "https://jito-bridge.github.io/", "name": "Jito Bridge — Bridge Assets to Solana for Jito & JitoSOL"}, {"@type": "WebPage", "@id": "https://jito-bridge.github.io/#webpage", "url": "https://jito-bridge.github.io/", "name": "Jito Bridge — Bridge Assets to Solana for Jito & JitoSOL", "isPartOf": {"@id": "https://jito-bridge.github.io/#website"}, "description": "Bridge SOL, USDC and ETH onto Solana with a Jito Bridge, then stake with Jito for JitoSOL, trade on Solana DEXs or provide liquidity — see fees, timing and self-custody steps before you sign.", "datePublished": "2026-11-02", "dateModified": "2026-11-02"}, {"@type": "SoftwareApplication", "name": "Jito Bridge", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jito-bridge.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Bridges"}, {"@type": "ListItem", "position": 3, "name": "Jito Bridge"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a Jito Bridge do?", "acceptedAnswer": {"@type": "Answer", "text": "It locks or burns your asset on the source chain and credits the matching amount on Solana, so the funds arrive ready to stake with Jito, trade, or sit in a wallet as JitoSOL."}}, {"@type": "Question", "name": "What is JitoSOL?", "acceptedAnswer": {"@type": "Answer", "text": "JitoSOL is the liquid staking token Jito issues for staked SOL. It keeps earning validator and MEV rewards while remaining a regular SPL token you can trade or use as collateral."}}, {"@type": "Question", "name": "What do I pay to bridge onto Solana?", "acceptedAnswer": {"@type": "Answer", "text": "You pay the source chain's network fee plus any small protocol fee to deposit. Once assets are on Solana, further activity is paid in SOL and costs a fraction of a cent per transaction."}}, {"@type": "Question", "name": "How long does a Jito Bridge deposit take?", "acceptedAnswer": {"@type": "Answer", "text": "Most of the wait happens on the source chain while it confirms; Solana itself credits the balance within seconds of recognizing the deposit."}}, {"@type": "Question", "name": "Do I need an account to bridge onto Solana?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect a self-custody wallet and bridge on-chain with no sign-up and no custody handed to a third party."}}, {"@type": "Question", "name": "Can I move assets back off Solana?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The canonical route works both ways — the asset is burned on Solana and released on the source chain once its own confirmation rules are met."}}, {"@type": "Question", "name": "Is SOL needed even if I only hold JitoSOL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. JitoSOL transactions, like any Solana transaction, still pay a small SOL network fee, so keep a small SOL balance on hand even if most of your position sits in JitoSOL."}}]}]}</script>
-  <style>
-    :root{--bg:#0D0A14;--surface:#17121F;--text:#EEE9F5;--muted:#998FA8;--accent:#8B7CFF;--accent-ink:#120A20;--radius:16px;--display:"Manrope";--body:"Manrope"}
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--body); -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent); text-underline-offset: .22em; }
-    a:hover { text-decoration-thickness: .12em; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-    ::selection { background: var(--accent); color: var(--accent-ink); }
-    h1, h2, h3, h4, h5, h6 { font-family: var(--display); line-height: 1.15; text-wrap: balance; }
-    p, h1, h2, h3 { margin-top: 0; }
-    img, svg { max-width: 100%; vertical-align: middle; }
-    .c0e9ff9 { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
-    .caa9b4e { position: absolute; z-index: 5; top: .5rem; left: 1rem; padding: .7rem 1rem; background: var(--surface); transform: translateY(-180%); border-radius: var(--radius); }
-    .caa9b4e:focus { transform: translateY(0); }
-    .c612c43 { border-bottom: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
-    .ce037ea { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-    .ca1fb84 { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); font: 650 1.12rem/1.2 var(--display); text-decoration: none; }
-    .ced1971 { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: calc(var(--radius) * .6); background: var(--accent); color: var(--accent-ink); }
-    .c7c72d8 { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--accent-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
-    .c4959a1 { display: flex; align-items: center; gap: 1.8rem; }
-    .c4959a1 > a { font-size: .88rem; font-weight: 600; text-decoration: none; }
-    .c4959a1 > a:not(.caf5f3e) { color: var(--muted); }
-    .caf5f3e { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 52px; padding: .85rem 1.4rem; border: 1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent); border-radius: var(--radius); background: linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 88%,var(--text))); color: var(--accent-ink); font: 650 .95rem/1.3 var(--body); text-decoration: none; box-shadow: 0 6px 18px color-mix(in srgb,var(--accent) 17%,transparent); transition: transform .18s ease, box-shadow .18s ease; }
-    .caf5f3e:hover { transform: translateY(-2px); box-shadow: 0 9px 24px color-mix(in srgb,var(--accent) 25%,transparent); }
-    .ce037ea .caf5f3e { min-height: 42px; padding: .65rem 1rem; }
-    .c604086 { padding-block: 1rem 0; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
-    .c29e849 { color: var(--muted); }
-    .c29e849 a, a.c29e849 { color: var(--muted); text-decoration: none; }
-    .c29e849 a:hover, a.c29e849:hover { color: var(--accent); text-decoration: underline; }
-    .c29e849 ol, .c29e849 ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; margin: 0; list-style: none; }
-    .ca2fb51 { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(2rem,5vw,4.5rem); align-items: start; padding-block: 1.5rem 3rem; }
-    .c7eca0f { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.3rem; color: var(--accent); font-size: .86rem; font-weight: 600; }
-    .c7eca0f::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent); }
-    h1 { margin-bottom: 1.4rem; font-size: clamp(2.5rem,4.7vw,4.35rem); font-weight: 600; letter-spacing: -.055em; overflow-wrap: anywhere; }
-    h1 em { color: var(--accent); font-style: normal; }
-    .c550144 { max-width: 48ch; margin-bottom: 2rem; color: var(--muted); font-size: 1.08rem; line-height: 1.8; }
-    .c997267 { position: relative; min-width: 0; padding: clamp(1.1rem,2.4vw,1.5rem); border: 1px solid color-mix(in srgb,var(--accent) 20%,var(--surface)); border-radius: calc(var(--radius) * 1.6); background: linear-gradient(155deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 40%); box-shadow: 0 24px 64px color-mix(in srgb,var(--text) 9%,transparent),0 4px 12px color-mix(in srgb,var(--accent) 6%,transparent); }
-    .c90e700 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: 1rem; }
-    .c90e700 h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.035em; }
-    .cbcbdbd { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border: 1px solid color-mix(in srgb,var(--accent) 16%,transparent); border-radius: 999px; background: color-mix(in srgb,var(--accent) 8%,var(--surface)); color: var(--accent); font-size: .72rem; font-weight: 600; }
-    .cbcbdbd::before { content: ""; width: .35rem; height: .35rem; border-radius: 50%; background: var(--accent); }
-    .cef1dcf { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .8rem; padding: .8rem; margin-bottom: 1rem; border: 1px solid color-mix(in srgb,var(--text) 9%,transparent); border-radius: var(--radius); background: var(--surface); }
-    .c880842 { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
-    .c880842:last-child { align-items: flex-end; }
-    .cf6ffef, .c5e7264 { color: var(--muted); font-size: .78rem; font-weight: 500; }
-    .c377abf { display: flex; align-items: center; min-height: 36px; max-width: 100%; overflow-wrap: anywhere; font: 600 1rem/1.3 var(--display); }
-    .c377abf img, .c377abf svg { max-height: 36px; width: auto; max-width: 100%; object-fit: contain; }
-    .cd84e43 { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb,var(--accent) 9%,var(--surface)); }
-    .cd84e43 .c7c72d8 { stroke: var(--accent); }
-    .c5e7264 { display: block; margin-bottom: .5rem; color: var(--text); }
-    .ce62c64 { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid color-mix(in srgb,var(--text) 18%,transparent); border-radius: var(--radius); background: var(--bg); transition: border-color .18s ease; }
-    .ce62c64:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent); }
-    .ce62c64 input { width: 100%; min-width: 0; padding: .2rem 0; border: 0; background: var(--bg); color: var(--text); font: 550 1.6rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
-    .ce62c64 input:focus { outline: 0; }
-    .c11a74b { color: var(--muted); font-size: .8rem; }
-    .c35b2ef { margin: .45rem 0 .85rem; color: var(--muted); font-size: .74rem; }
-    .cedce97 { margin: .5rem 0; color: var(--text); font-size: .8rem; font-weight: 600; }
-    [hidden] { display: none !important; }
-    .c07f784 { padding: 1rem; border-radius: var(--radius); background: linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),color-mix(in srgb,var(--accent) 4%,var(--surface))); }
-    .cf229d2 { margin-bottom: .25rem; color: var(--muted); font-size: .8rem; }
-    .c4e43d9 { display: block; color: var(--text); font: 600 clamp(1.7rem,3vw,2.5rem)/1.3 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-    .c4e43d9 small { color: var(--muted); font: 400 .8rem/1.4 var(--body); letter-spacing: 0; }
-    .c07f784 dl { display: grid; gap: .5rem; margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid color-mix(in srgb,var(--accent) 15%,transparent); font-size: .8rem; }
-    .c07f784 dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
-    .c07f784 dt { color: var(--muted); }
-    .c07f784 dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .c954698 { margin-block: .7rem; color: var(--muted); font-size: .75rem; }
-    .c954698 summary { width: fit-content; color: var(--text); cursor: pointer; }
-    .c954698 p { margin: .65rem 0 0; }
-    .c997267 > .caf5f3e { width: 100%; }
-    .cfe91a3 { padding: 2rem; border: 1px solid color-mix(in srgb,var(--text) 10%,transparent); border-radius: calc(var(--radius) * 1.3); background: var(--surface); }
-    .ca17e3c { margin-bottom: 1.3rem; font-size: 1.65rem; font-weight: 550; letter-spacing: -.035em; }
-    .c84bdf3 { max-width: 100%; overflow-x: auto; }
-    .c685a7c { width: 100%; border-collapse: collapse; text-align: left; font-size: .92rem; }
-    .c685a7c caption { padding-bottom: 1rem; text-align: left; color: var(--muted); }
-    .c685a7c th, .c685a7c td { padding: 1rem 1.1rem; border-bottom: 1px solid color-mix(in srgb,var(--text) 9%,transparent); vertical-align: top; overflow-wrap: anywhere; }
-    .c685a7c th { color: var(--muted); font-weight: 500; }
-    .c685a7c thead { background: color-mix(in srgb,var(--accent) 5%,var(--surface)); }
-    .c685a7c tbody tr:last-child > * { border-bottom: 0; }
-    .c24a453 { max-width: 820px; padding-block: 4rem 2rem; }
-    .c651a35 { margin-bottom: 3.3rem; }
-    .ce5e2a6 { margin: 0 0 1.1rem; font: 550 clamp(1.6rem,3vw,2.2rem)/1.2 var(--display); letter-spacing: -.035em; }
-    .c91c6ff { color: var(--muted); line-height: 1.85; overflow-wrap: anywhere; }
-    .c91c6ff p { margin-bottom: 1.2rem; }
-    .c91c6ff strong, .c91c6ff h3, .c91c6ff h4 { color: var(--text); }
-    .c91c6ff ul, .c91c6ff ol { padding-left: 1.3rem; }
-    .c91c6ff li { padding-left: .3rem; margin-block: .55rem; }
-    .c91c6ff li::marker { color: var(--accent); }
-    .c91c6ff blockquote { margin: 1.5rem 0; padding: 1rem 1.4rem; border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); color: var(--text); }
-    .c91c6ff img { height: auto; border-radius: var(--radius); }
-    .c91c6ff pre { overflow-x: auto; padding: 1rem; border-radius: var(--radius); background: var(--surface); }
-    .c91c6ff code, .c91c6ff pre { font-family: var(--body); }
-    .cf075b3 { margin-block: .8rem; border: 1px solid color-mix(in srgb,var(--text) 11%,transparent); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-    .c542352 { position: relative; padding: 1.3rem 3.5rem 1.3rem 1.4rem; list-style: none; cursor: pointer; color: var(--text); font: 550 1.04rem/1.5 var(--display); }
-    .c542352::-webkit-details-marker { display: none; }
-    .c542352::after { content: "+"; position: absolute; right: 1.4rem; top: 1.2rem; color: var(--accent); font-size: 1.3rem; }
-    details[open] > .c542352::after { content: "−"; }
-    .cf075b3[open] { border-color: color-mix(in srgb,var(--accent) 35%,var(--surface)); }
-    .c542352:focus-visible { outline-offset: -5px; }
-    .caea3fc { padding: 0 1.4rem 1.4rem; color: var(--muted); overflow-wrap: anywhere; }
-    .caea3fc > :last-child { margin-bottom: 0; }
-    .cdb9f33 { max-width: 820px; padding-block: 1.5rem 3.5rem; border-top: 1px solid color-mix(in srgb,var(--text) 12%,transparent); }
-    .cdb9f33 .ca17e3c { font-size: 1.25rem; }
-    .c7aa1c6 { margin: 0; padding-left: 1.25rem; color: var(--muted); font-size: .88rem; }
-    .c9cf155 { padding-block: .4rem; padding-left: .25rem; overflow-wrap: anywhere; }
-    .c9cf155 a, a.c9cf155 { color: var(--text); text-decoration-color: color-mix(in srgb,var(--accent) 45%,transparent); }
-    .c9cf155 a:hover, a.c9cf155:hover { color: var(--accent); }
-    .c02c817 { border-top: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
-    .c36b54a { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-height: 96px; padding-block: 1.5rem; color: var(--muted); font-size: .8rem; }
-    .c36b54a p { margin: 0; }
-    .c36b54a a { color: var(--muted); }
-    @media (max-width: 850px) { .ca2fb51 { grid-template-columns: minmax(0,1fr); gap: 2.5rem; padding-block: 2.5rem 3.5rem; } .cbf9b6c { max-width: 650px; } .c997267 { width: 100%; max-width: 600px; justify-self: center; } h1 { font-size: clamp(2.5rem,7vw,4rem); } .c550144 { max-width: 60ch; } }
-    @media (max-width: 540px) { .c0e9ff9 { width: calc(100% - 2rem); } .ce037ea { min-height: 76px; gap: .7rem; } .ca1fb84 { font-size: .95rem; gap: .45rem; } .ced1971 { width: 2rem; height: 2rem; } .c4959a1 { gap: .6rem; } .c4959a1 > a:not(.caf5f3e) { display: none; } .ce037ea .caf5f3e { padding-inline: .85rem; font-size: .8rem; } .cfe91a3 { padding: 1.25rem; } .c685a7c th, .c685a7c td { padding: .8rem .55rem; } .cbf9b6c > .caf5f3e { width: 100%; } .c24a453 { padding-top: 2.8rem; } .c36b54a { align-items: flex-start; flex-direction: column; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .caf5f3e, .ce62c64 { transition: none; } .caf5f3e:hover { transform: none; } }
-  </style>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jito Bridge — Bridge Assets into Solana</title>
+<meta name="description" content="Jito Bridge: move tokens from Ethereum and other chains into Solana from your own wallet. Non-custodial, SOL pays fees. Jito is known for MEV and JitoSOL.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6f5f4">
+<link rel="canonical" href="https://jito-bridge.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jito Bridge"><meta property="og:title" content="Jito Bridge — Bridge Assets into Solana"><meta property="og:description" content="Jito Bridge: move tokens from Ethereum and other chains into Solana from your own wallet. Non-custodial, SOL pays fees. Jito is known for MEV and JitoSOL."><meta property="og:url" content="https://jito-bridge.github.io/"><meta property="og:image" content="https://jito-bridge.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jito Bridge — Bridge Assets into Solana"><meta name="twitter:description" content="Jito Bridge: move tokens from Ethereum and other chains into Solana from your own wallet. Non-custodial, SOL pays fees. Jito is known for MEV and JitoSOL."><meta name="twitter:image" content="https://jito-bridge.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jito-bridge.github.io/#organization","name":"Jito Bridge","url":"https://jito-bridge.github.io/","description":"Jito Bridge: move tokens from Ethereum and other chains into Solana from your own wallet. Non-custodial, SOL pays fees. Jito is known for MEV and JitoSOL.","logo":{"@type":"ImageObject","@id":"https://jito-bridge.github.io/#logo","url":"https://jito-bridge.github.io/icon.svg","caption":"Jito Bridge"}},{"@type":"WebSite","@id":"https://jito-bridge.github.io/#website","url":"https://jito-bridge.github.io/","publisher":{"@id":"https://jito-bridge.github.io/#organization"},"name":"Jito Bridge"},{"@type":"WebPage","@id":"https://jito-bridge.github.io/#webpage","url":"https://jito-bridge.github.io/","publisher":{"@id":"https://jito-bridge.github.io/#organization"},"name":"Jito Bridge — Bridge Assets into Solana","isPartOf":{"@id":"https://jito-bridge.github.io/#website"},"mainEntity":{"@id":"https://jito-bridge.github.io/#app"},"breadcrumb":{"@id":"https://jito-bridge.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jito-bridge.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jito-bridge.github.io/"},{"@type":"ListItem","position":2,"name":"Jito Bridge","item":"https://jito-bridge.github.io/"}]},{"@type":"WebApplication","@id":"https://jito-bridge.github.io/#app","url":"https://jito-bridge.github.io/","publisher":{"@id":"https://jito-bridge.github.io/#organization"},"name":"Jito Bridge","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Jito Bridge: move tokens from Ethereum and other chains into Solana from your own wallet. Non-custodial, SOL pays fees. Jito is known for MEV and JitoSOL.","isPartOf":{"@id":"https://jito-bridge.github.io/#website"}},{"@type":"FAQPage","@id":"https://jito-bridge.github.io/#faq","isPartOf":{"@id":"https://jito-bridge.github.io/#webpage"},"about":{"@id":"https://jito-bridge.github.io/#app"},"name":"Jito Bridge FAQ","mainEntity":[{"@type":"Question","name":"What is the Jito Bridge?","acceptedAnswer":{"@type":"Answer","text":"Here it means a way to bridge assets into Solana from Ethereum and other chains. This page is an independent, non-custodial interface that shows routes and lets you sign the transfer from your own wallet."}},{"@type":"Question","name":"Is Jito a bridge?","acceptedAnswer":{"@type":"Answer","text":"No. Jito is known for Solana MEV infrastructure and for the JitoSOL liquid-staking token. This page only helps you move assets into Solana and is not operated by Jito."}},{"@type":"Question","name":"Does bridging give me JitoSOL?","acceptedAnswer":{"@type":"Answer","text":"No. Bridging moves your tokens to Solana and does not stake them. JitoSOL comes from liquid staking on Solana, which is a separate action with its own risks."}},{"@type":"Question","name":"Which token pays fees on Solana?","acceptedAnswer":{"@type":"Answer","text":"Solana network fees are paid in SOL. Keep a small SOL balance in your wallet so you can swap or move the tokens you bridged."}},{"@type":"Question","name":"What is the difference between lock-and-mint and liquidity bridges?","acceptedAnswer":{"@type":"Answer","text":"A lock-and-mint bridge locks your token on the source chain and mints a wrapped one on Solana. A liquidity bridge pays you from a pool on the destination chain. They differ in the token you receive, the speed and the contracts you rely on."}},{"@type":"Question","name":"Does this site hold my funds or keys?","acceptedAnswer":{"@type":"Answer","text":"No. You connect your own wallet and sign every transaction yourself. The site never takes custody of your assets and cannot move them without your signature."}}]}]}
+</script>
+<style>
+@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
+:root{
+ --bg:#f6f5f4;--card:#fff;--ink:#17181c;--muted:#737b88;--faint:#aeb4bf;
+ --line:#ecebe9;--line-2:#e3e1de;--panel:#f8f7f6;--panel-2:#efedeb;
+ --accent:#14b88a;--accent-hover:#12a279;--accent-ink:#0f8a68;--accent-soft:#def5ef;--accent-on:#ffffff;--promo:#e8f8f3;--text-2:#4b5563;
+ --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.brand img{width:28px;height:28px}
+.nlinks{display:flex;align-items:center;gap:20px}
+.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
+.nlinks a:hover{color:var(--ink)}
+.spacer{flex:1}
+main{flex:1}
+.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.chain img{width:20px;height:20px;border-radius:50%}
+.chain:hover{background:var(--line-2)}
+.chain .cv{width:12px;height:12px;color:var(--muted)}
+.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.connect:hover{border-color:var(--faint);background:var(--panel)}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
+h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
+
+.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
+.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tab:hover{background:var(--panel-2);color:var(--ink)}
+.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tabs .sp{flex:1}
+.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
+.tabs .ic svg{width:18px;height:18px}
+
+.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
+.promo-txt{flex:1;min-width:0}
+.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
+.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
+.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
+.pico img{width:100%;height:100%;object-fit:contain;display:block}
+.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
+.promo-flow .promo-sub{max-width:44ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
+.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
+.fi img{width:100%;height:100%;display:block}
+.fi svg{width:20px;height:20px}
+.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
+.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
+.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
+.cta-wrap{padding:20px}
+.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:scale(.99)}
+@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
+
+.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
+.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
+.lcard>summary::-webkit-details-marker{display:none}
+.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
+.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
+.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
+.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
+.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
+.lbody{padding:4px 24px 24px;max-width:660px}
+.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
+.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
+.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.lbody p+p{margin-top:8px}
+.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
+.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
+.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.lbody strong,.lbody b{color:var(--ink);font-weight:500}
+.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
+.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
+.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
+.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
+.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
+.lbody td{color:var(--text-2)}
+.lfaq h3{margin-top:16px;font-size:16px}
+
+footer{border-top:1px solid var(--line-2);background:var(--card)}
+.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
+.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.nlinks{display:none}}
+@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
+@media(max-width:560px){
+  .nav{padding:12px 16px;gap:8px}
+  .brand{font-size:16px}
+  .brand img{width:24px;height:24px}
+  .chain{height:36px;padding:0 8px;gap:4px}
+  .chain span{display:none}
+  .connect{height:36px;padding:0 12px;font-size:13px}
+  .hero{padding:24px 16px 40px}
+  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
+  .learn{margin-top:40px;padding:0 16px 56px}
+}
+</style>
+<link rel="prerender" href="/dashboard/">
+<link rel="prefetch" href="/dashboard/" as="document">
+<link rel="preload" href="/dashboard/" as="document">
 </head>
 <body>
-  <a class="caa9b4e" href="#content">Skip to content</a>
-  <header class="c612c43">
-    <nav class="ce037ea c0e9ff9" aria-label="Primary navigation">
-      <a class="ca1fb84" href="#top" aria-label="Transfer guide, top of page">
-        <span class="ced1971" aria-hidden="true"><svg class="c7c72d8" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
-        Transfer guide
-      </a>
-      <div class="c4959a1">
-        <a href="#facts">Key facts</a>
-        <a href="#sources">Sources</a>
-        <a class="caf5f3e" href="dashboard/">Bridge</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Jito Bridge home"><img src="icon.svg" alt=""><span>Jito Bridge</span></a>
+  <nav class="nlinks" aria-label="Primary">
+    <a href="#overview">What it does</a>
+    <a href="#compare">Bridge types</a>
+    <a href="#how">How to bridge</a>
+    <a href="#fees">Fees &amp; gas</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/coin-sol.svg" alt=""><span>Solana</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
+  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Jito Bridge</h1>
+
+    <section class="card" aria-label="Jito Bridge">
+      <div class="tabs">
+        <button class="tab on" type="button">Bridge</button>
+        <button class="tab" type="button">Status</button>
+        <span class="sp"></span>
+        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
       </div>
-    </nav>
-  </header>
-  <div class="c0e9ff9" id="top">
-    <div class="c604086"><nav class="c29e849" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Bridges</span> <span>/</span> <span>Jito Bridge</span></nav></div>
-    <section class="ca2fb51" aria-labelledby="hero-title">
-      <div class="cbf9b6c">
-        <p class="c7eca0f">Plan your transfer</p>
-        <h1 id="hero-title">Jito <em>Bridge</em>.</h1>
-        <p class="c550144">A Jito Bridge carries assets such as SOL, USDC and wrapped ETH from another chain onto Solana, landing them in a wallet that can stake with Jito, trade on Solana DEXs or hold JitoSOL for liquid staking yield. You choose the source chain, the bridge quotes the amount that will arrive on Solana together with its fee, and you sign a transaction that keeps custody in your own wallet from start to finish. Because Solana settles in well under a second, the Solana side of the transfer confirms almost as soon as the source-chain transaction is final.</p>
-        <a class="caf5f3e" href="dashboard/">Bridge <svg class="c7c72d8" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+
+      <div class="promo">
+        <div class="promo-txt">
+          <h2 class="promo-h">Bridge assets into Solana</h2>
+          <p class="promo-sub">Move tokens from Ethereum and other chains to Solana. SOL pays for network fees.</p>
+        </div>
+        <div class="promo-grid" aria-hidden="true">
+          <span class="pico"><img src="assets/coin-sol.svg" alt=""></span>
+          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
+          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
+          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
+        </div>
       </div>
-      <aside class="c997267" aria-labelledby="widget-title">
-        <div class="c90e700">
-          <h2 id="widget-title">Transfer estimator</h2>
-          <span class="cbcbdbd">Amount-based estimate</span>
-        </div>
-        <div class="cef1dcf" aria-label="Transfer route">
-          <div class="c880842"><span class="cf6ffef">From</span><div class="c377abf"><img src="assets/tokens/sol.svg" alt="Solana" width="28" height="28"></div></div>
-          <span class="cd84e43" aria-hidden="true"><svg class="c7c72d8" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-          <div class="c880842"><span class="cf6ffef">To</span><div class="c377abf"></div></div>
-        </div>
-        <label class="c5e7264" for="amount">Amount to send</label>
-        <div class="ce62c64">
-          <input id="amount" type="number" inputmode="decimal" min="0.01" max="1000000000000" step="0.01" value="1000" required aria-describedby="amount-help amount-error">
-          <span class="c11a74b">units</span>
-        </div>
-        <p class="c35b2ef" id="amount-help">Enter an amount to calculate fees and transfer time.</p>
-        <p class="cedce97" id="amount-error" hidden></p>
-        <div class="c07f784" role="status" aria-live="polite" aria-atomic="true">
-          <div class="cf229d2">Estimated amount after fees</div>
-          <output class="c4e43d9" id="result" for="amount">—</output>
-          <dl>
-            <div><dt>Estimated fee</dt><dd id="fee">—</dd></div>
-            <div><dt>Estimated time</dt><dd id="duration">—</dd></div>
-          </dl>
-        </div>
-        <details class="c954698">
-          <summary>How the estimate is calculated</summary>
-          <p>Fee = 0.25 units + 0.3% of the amount, rounded to two decimal places and capped at the amount sent. The remaining amount uses the same units, at a 1:1 conversion. Time starts at 2 minutes, adds 1 minute per 2,500 units or part thereof, and is capped at 12 minutes. The displayed range adds 2 minutes to that estimate.</p>
-        </details>
-        <noscript><p class="c35b2ef">Enable JavaScript to calculate the estimate.</p></noscript>
-        <a class="caf5f3e" href="dashboard/">Bridge <svg class="c7c72d8" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      </aside>
+
+      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Bridge to Solana</a></div>
     </section>
-    <section class="cfe91a3" id="facts" aria-labelledby="facts-title">
-      <h2 class="ca17e3c" id="facts-title">Key facts</h2>
-      <div class="c84bdf3"><table class="c685a7c"><tbody><tr><th scope="row">Network</th><td>Solana — high-throughput layer-one</td></tr>
-<tr><th scope="row">Ecosystem</th><td>Jito — MEV infrastructure and liquid staking</td></tr>
-<tr><th scope="row">Gas token</th><td>SOL (fraction of a cent per transaction)</td></tr>
-<tr><th scope="row">Liquid staking token</th><td>JitoSOL</td></tr>
-<tr><th scope="row">Deposit time</th><td>Minutes, after source-chain confirmation</td></tr>
-<tr><th scope="row">Custody</th><td>Self-custody — you hold your keys</td></tr></tbody></table></div>
-    </section>
-  </div>
-  <main class="c24a453 c0e9ff9" id="content">
-    <section class="c651a35"><h2 class="ce5e2a6">What a Jito Bridge Does</h2><div class="c91c6ff"><strong>A Jito Bridge locks or burns your asset on its home chain and credits the equivalent amount on Solana, so value reaches the Jito ecosystem while custody never leaves your own wallet.</strong> When you deposit, the bridge contract on the source chain receives your asset and a matching amount appears in your Solana wallet once the source transaction is final — often within a minute or two. The amount that will arrive, the fee and the estimated wait are shown before you sign, so there is no guesswork at the moment of approval. From there the asset can be staked through Jito, swapped on a Solana DEX, or simply held as a Solana-native token.<h3>Why Solana Settlement Is Fast</h3>Solana is a single high-throughput layer-one chain that targets sub-second block times rather than batching transactions through a rollup, a design covered on <a href="https://en.wikipedia.org/wiki/Solana_(blockchain)" rel="nofollow noopener" target="_blank">Wikipedia's Solana entry</a>. Because there is no additional challenge window to wait through once the deposit lands, the Solana side of the transfer is typically the fastest leg of the whole route.<h3>What You Can Bring to Solana</h3>SOL itself, wrapped ETH, and major stablecoins such as USDC are the common deposits, and most routes also carry a wider set of tokens native to the source chain. Whatever arrives keeps its identity on Solana — bridged USDC still spends as USDC — and can be sent back the way it came whenever you want.</div></section>
-<section class="c651a35"><h2 class="ce5e2a6">JitoSOL and Liquid Staking After a Jito Bridge</h2><div class="c91c6ff">Once SOL is in a Solana wallet, the next step many people take is staking it through Jito rather than leaving it idle. Jito's liquid staking product issues <strong>JitoSOL</strong>, a token that represents staked SOL plus the validator rewards and MEV revenue Jito's infrastructure captures on top of ordinary staking yield, a mechanism documented in the <a href="https://docs.jito.network/" rel="nofollow noopener" target="_blank">Jito documentation</a>. JitoSOL keeps earning while it sits in your wallet, and because it is a regular SPL token, it can still be traded, used as collateral or supplied to a liquidity pool without unstaking first. A deposit that lands as plain SOL can be converted to JitoSOL in a single additional transaction, so bridging and staking are two separate but easily chained steps rather than one locked-in action.</div></section>
-<section class="c651a35"><h2 class="ce5e2a6">Jito Bridge Fees and Timing</h2><div class="c91c6ff">The bridge charges whatever the source chain's network fee costs to run the deposit, plus any small protocol fee the route adds; once the asset lands on Solana, further activity is paid in SOL and costs a fraction of a cent. Timing is not symmetric across every route — deposits from a slower chain can take several minutes to finalize before Solana credits the balance, while moving funds back off Solana depends on the destination chain's own confirmation rules. The table below sets out what to expect on each leg.<table><thead><tr><th>Direction</th><th>What you pay</th><th>Typical time</th></tr></thead><tbody><tr><td>Deposit to Solana</td><td>Source-chain gas + protocol fee</td><td>Minutes, after source confirmation</td></tr><tr><td>Activity on Solana</td><td>SOL gas (fraction of a cent)</td><td>Under a second</td></tr><tr><td>Withdrawal off Solana</td><td>Solana fee, then destination gas to finalize</td><td>Minutes to the destination chain's own window</td></tr></tbody></table><h3>Judge a Route by the Net Received Amount</h3>Weigh any bridge quote by the amount that actually lands in the Solana wallet after every fee, not the headline rate advertised at the start. Small transfers can be dominated by a fixed source-chain gas cost, so a larger single deposit usually carries less overhead per dollar than several small ones. You can confirm what landed by looking up your Solana address on the <a href="https://explorer.solana.com/" rel="nofollow noopener" target="_blank">Solana explorer</a>.</div></section>
-<section class="c651a35"><h2 class="ce5e2a6">Using a Jito Bridge, Step by Step</h2><div class="c91c6ff">The sequence stays the same on almost every route, which is what makes the transfer predictable once you have done it once.<ul><li>Pick the source chain and the asset you want to move, then set Solana as the destination.</li><li>Enter the amount; the route quotes the fee and the amount that will land in your Solana wallet.</li><li>Approve the token if the source chain requires it, then sign the deposit transaction.</li><li>Wait for the source chain to confirm — your Solana balance updates shortly after.</li><li>Optionally stake the SOL you received with Jito to receive JitoSOL, or move on to a Solana DEX.</li></ul><h3>Why the Solana Side Rarely Needs a Wait</h3>Most of the delay in this kind of transfer sits on the source chain's own confirmation rules, not on Solana. Once the deposit is recognized, Solana's block time means the credited balance is usually visible before you have finished reading the confirmation message.</div></section>
-<section class="c651a35"><h2 class="ce5e2a6">Is a Jito Bridge Safe to Use?</h2><div class="c91c6ff">A canonical bridge route keeps your keys in your own wallet at every step, so the risks you actually manage are the ones present at the moment you sign: the destination address, the token contract, and the approval you grant on the source chain.<h3>Approvals and Allowances on Solana</h3>Solana's token program uses delegate approvals rather than the unlimited allowances common on EVM chains, but the same caution applies — grant a bridge contract only the amount it needs for the transfer in front of you, and review any standing delegate you no longer use.<h3>The One Rule That Never Changes</h3>A support agent, wallet prompt or bridge interface never has a legitimate reason to ask for your seed phrase. A genuine bridge interface only ever asks you to approve a transaction you can read in your own wallet before you sign it.</div></section>
-<section class="c651a35"><h2 class="ce5e2a6">Bridging to Solana and the Jito DeFi Ecosystem</h2><div class="c91c6ff">Reaching Solana is the on-ramp, not the destination. Once an asset lands on Solana, it can move straight into lending markets, decentralized exchanges and liquidity pools, many of which list their tracked value on <a href="https://defillama.com/chain/Solana" rel="nofollow noopener" target="_blank">DefiLlama's Solana page</a>. JitoSOL in particular is accepted as collateral across several Solana money markets, letting staking rewards keep accruing while the token is also put to work elsewhere. Keep a small SOL balance for gas, since even a JitoSOL position still needs a native SOL fee to move.</div></section>
-<section class="c651a35"><h2 class="ce5e2a6">Jito Bridge vs a Third-Party Bridge</h2><div class="c91c6ff">Solana can be reached through a canonical lock-and-mint route or through a third-party liquidity bridge that fronts assets instead of waiting on finality. The canonical route mints the standard representation of the asset on Solana and is the steadier choice for a large or long-held position. A third-party route can complete faster because it advances liquidity rather than waiting for the source chain, but it adds its own fee and its own operator risk. Checking the method against the <a href="https://docs.solana.com/" rel="nofollow noopener" target="_blank">Solana documentation</a> for the token standard in question is a reasonable way to confirm which kind of route a given bridge quote is actually using.</div></section><section class="c651a35 c829092" id="related"><h2 class="ce5e2a6">Related tools</h2><div class="c91c6ff"><ul><li><a href="https://mantabridge.github.io/">Manta Bridge guide</a></li><li><a href="https://rhino-bridge-site.github.io/">Rhino Bridge</a></li><li><a href="https://polygon-bridge-fees.github.io/">Polygon Bridge Fees</a></li><li><a href="https://scroll-cross-chain-bridge.github.io/">How Scroll Cross-Chain Bridge works</a></li><li><a href="https://mode-bridge.github.io/">Mode Bridge</a></li></ul></div></section>
-    <details class="cf075b3"><summary class="c542352">What does a Jito Bridge do?</summary><div class="caea3fc">It locks or burns your asset on the source chain and credits the matching amount on Solana, so the funds arrive ready to stake with Jito, trade, or sit in a wallet as JitoSOL.</div></details>
-<details class="cf075b3"><summary class="c542352">What is JitoSOL?</summary><div class="caea3fc">JitoSOL is the liquid staking token Jito issues for staked SOL. It keeps earning validator and MEV rewards while remaining a regular SPL token you can trade or use as collateral.</div></details>
-<details class="cf075b3"><summary class="c542352">What do I pay to bridge onto Solana?</summary><div class="caea3fc">You pay the source chain's network fee plus any small protocol fee to deposit. Once assets are on Solana, further activity is paid in SOL and costs a fraction of a cent per transaction.</div></details>
-<details class="cf075b3"><summary class="c542352">How long does a Jito Bridge deposit take?</summary><div class="caea3fc">Most of the wait happens on the source chain while it confirms; Solana itself credits the balance within seconds of recognizing the deposit.</div></details>
-<details class="cf075b3"><summary class="c542352">Do I need an account to bridge onto Solana?</summary><div class="caea3fc">No. You connect a self-custody wallet and bridge on-chain with no sign-up and no custody handed to a third party.</div></details>
-<details class="cf075b3"><summary class="c542352">Can I move assets back off Solana?</summary><div class="caea3fc">Yes. The canonical route works both ways — the asset is burned on Solana and released on the source chain once its own confirmation rules are met.</div></details>
-<details class="cf075b3"><summary class="c542352">Is SOL needed even if I only hold JitoSOL?</summary><div class="caea3fc">Yes. JitoSOL transactions, like any Solana transaction, still pay a small SOL network fee, so keep a small SOL balance on hand even if most of your position sits in JitoSOL.</div></details>
-  </main>
-  <section class="cdb9f33 c0e9ff9" id="sources" aria-labelledby="sources-title">
-    <h2 class="ca17e3c" id="sources-title">Sources</h2>
-    <ul class="c7aa1c6"><li><a class="c9cf155" href="https://docs.jito.network/" rel="nofollow noopener" target="_blank">Jito documentation</a></li>
-<li><a class="c9cf155" href="https://docs.solana.com/" rel="nofollow noopener" target="_blank">Solana documentation</a></li>
-<li><a class="c9cf155" href="https://explorer.solana.com/" rel="nofollow noopener" target="_blank">Solana explorer</a></li>
-<li><a class="c9cf155" href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a></li></ul>
   </section>
-  <footer class="c02c817">
-    <div class="c36b54a c0e9ff9">
-      <p>Updated Nov 02, 2026</p>
-      <a href="#top">Back to top ↑</a>
+
+  <section class="learn" id="learn">
+    <p class="learn-h">Learn about bridging into Solana</p>
+    <div class="lrow">
+      <details class="lcard" name="learn" id="overview"><summary><span>What it does</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a Jito bridge does</h2>
+<h3>Bridging into Solana</h3>
+<p>A <strong>Jito bridge</strong> page is about moving assets into Solana from Ethereum or another chain. Jito itself is known for Solana MEV infrastructure and for JitoSOL, a liquid-staking token, but the transfer here is a standard cross-chain bridge into the Solana network.</p>
+<h3>Bridging is not staking</h3>
+<p>Bridging only moves your tokens to Solana. It does not stake anything. JitoSOL is a separate token you can obtain through liquid staking on Solana, which is a different step with its own risks.</p>
+<h3>Why bridge</h3>
+<p>Tokens do not travel between chains by themselves. A bridge lets you take assets you hold elsewhere and use them on Solana for trading, lending and apps, with SOL for fees.</p></div></details>
+
+      <details class="lcard" name="learn" id="compare"><summary><span>Bridge types</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Canonical bridge vs liquidity bridge</h2>
+<p>The route decides which token you receive on Solana, how fast it arrives and whose contracts you trust. Both end with tokens in your Solana wallet.</p>
+<div class="tbl"><table><caption>Lock-and-mint bridge vs liquidity bridge</caption><thead><tr><th scope="col"></th><th scope="col">Canonical lock-and-mint</th><th scope="col">Liquidity bridge</th></tr></thead><tbody><tr><th scope="row">Mechanism</th><td>lock on source, mint on Solana</td><td>pay out from a destination pool</td></tr><tr><th scope="row">Token received</th><td>usually a wrapped version of the asset</td><td>depends on the route and pool</td></tr><tr><th scope="row">Speed</th><td>usually slower, waits for confirmations</td><td>usually faster</td></tr><tr><th scope="row">Cost</th><td>fees on both chains</td><td>fees plus a bridge fee in the quote</td></tr><tr><th scope="row">Main risk</th><td>bridge contract and locked reserves</td><td>third-party pool and relayer risk</td></tr></tbody></table></div>
+<h3>In practice</h3>
+<p>Solana does not use the Ethereum token standard, so bridged assets arrive as Solana tokens. Check which version you receive, since wrapped and natively issued tokens can share a ticker.</p></div></details>
+
+      <details class="lcard" name="learn" id="how"><summary><span>How to bridge</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to bridge into Solana</h2>
+<h3>Route and quote</h3>
+<p>The interface compares available routes and shows the amount you should receive, the bridge fee and the estimated network cost. You confirm the quote before anything is signed.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Connect your source wallet and pick the chain and token you want to move.</li>
+<li>Choose Solana as the destination and enter your Solana wallet address.</li>
+<li>Enter an amount and review the quote, fee and token you will receive.</li>
+<li>Approve the token once if needed, then sign the bridge transaction on the source chain.</li>
+<li>Wait for the transfer to complete; the tokens appear in your Solana wallet.</li>
+</ol>
+<p>Double-check the Solana address before you sign, because a wrong address cannot be recovered.</p></div></details>
+
+      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What bridging into Solana costs</h2>
+<h3>Fees on the source chain</h3>
+<p>Starting a bridge is a transaction on the source chain, paid in that chain's native token. For Ethereum, see how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>.</p>
+<h3>Bridge fee</h3>
+<p>A bridge may charge a protocol or liquidity fee. It is included in the quoted amount, so the figure you see is what you should receive.</p>
+<h3>Keep SOL for fees</h3>
+<p>Solana network fees are paid in SOL, and holding a new token can require a small SOL deposit for its token account. If you bridge only a stablecoin, you may have nothing to pay for your first transaction, so bring or acquire a little SOL as well.</p></div></details>
+
+      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe</h2>
+<h3>Non-custodial by design</h3>
+<p>You connect your own wallet and sign every transaction yourself. The interface routes and quotes; it never holds your funds or keys.</p>
+<h3>Before you sign</h3>
+<ul>
+<li>Bridges hold pooled assets and have been targets of attacks, so contract risk is real.</li>
+<li>Confirm the destination address and network; bridge transfers cannot be reversed.</li>
+<li>Verify token mint addresses on Solana, since lookalike and unbacked tokens exist.</li>
+<li>Never share your seed phrase, and treat unexpected token airdrops with caution.</li>
+<li>Try a small test transfer first if you are unsure about a route.</li>
+</ul></div></details>
+
+      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Jito Bridge FAQ</h2>
+<h3>What is the Jito Bridge?</h3>
+<p>Here it means a way to bridge assets into Solana from Ethereum and other chains. This page is an independent, non-custodial interface that shows routes and lets you sign the transfer from your own wallet.</p>
+<h3>Is Jito a bridge?</h3>
+<p>No. Jito is known for Solana MEV infrastructure and for the JitoSOL liquid-staking token. This page only helps you move assets into Solana and is not operated by Jito.</p>
+<h3>Does bridging give me JitoSOL?</h3>
+<p>No. Bridging moves your tokens to Solana and does not stake them. JitoSOL comes from liquid staking on Solana, which is a separate action with its own risks.</p>
+<h3>Which token pays fees on Solana?</h3>
+<p>Solana network fees are paid in SOL. Keep a small SOL balance in your wallet so you can swap or move the tokens you bridged.</p>
+<h3>What is the difference between lock-and-mint and liquidity bridges?</h3>
+<p>A lock-and-mint bridge locks your token on the source chain and mints a wrapped one on Solana. A liquidity bridge pays you from a pool on the destination chain. They differ in the token you receive, the speed and the contracts you rely on.</p>
+<h3>Does this site hold my funds or keys?</h3>
+<p>No. You connect your own wallet and sign every transaction yourself. The site never takes custody of your assets and cannot move them without your signature.</p></div></details>
     </div>
-  </footer>
-  <script>
-    (() => {
-      const amount = document.getElementById('amount');
-      const result = document.getElementById('result');
-      const fee = document.getElementById('fee');
-      const duration = document.getElementById('duration');
-      const error = document.getElementById('amount-error');
-      const format = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const calculate = () => {
-        const value = amount.valueAsNumber;
-        if (!amount.validity.valid || !Number.isFinite(value)) {
-          amount.setAttribute('aria-invalid', 'true');
-          error.textContent = 'Enter an amount from 0.01 to 1,000,000,000,000 with up to two decimal places.';
-          error.hidden = false;
-          result.textContent = '—';
-          fee.textContent = '—';
-          duration.textContent = '—';
-          return;
-        }
-        amount.removeAttribute('aria-invalid');
-        error.hidden = true;
-        error.textContent = '';
-        const amountCents = Math.round(value * 100);
-        const feeCents = Math.min(amountCents, Math.round(25 + amountCents * 0.003));
-        const minutes = Math.min(12, 2 + Math.ceil(value / 2500));
-        result.textContent = format.format((amountCents - feeCents) / 100) + ' units';
-        fee.textContent = format.format(feeCents / 100) + ' units';
-        duration.textContent = minutes + '–' + (minutes + 2) + ' min';
-      };
-      amount.addEventListener('input', calculate);
-      calculate();
-    })();
-  </script>
-</body>
-</html>
+  </section>
+</main>
+
+<footer>
+  <div class="foot"><span>&copy; 2026 Jito Bridge</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Solana</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
+
+var toast=document.getElementById('toast'),tT;
+function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
+[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
+
+function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
+window.addEventListener('hashchange',openHash);openHash();
+[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
+})();
+</script>
+</body></html>
