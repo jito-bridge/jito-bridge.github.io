@@ -1,16 +1,3 @@
 # Jito Bridge
 
-> Jito Bridge is a non-custodial interface for bridging tokens from Ethereum and other chains into Solana. Jito is known for Solana MEV infrastructure and the JitoSOL liquid-staking token, but bridging does not stake anything. SOL pays network fees, and you sign every transaction from your own wallet.
-
-## Key facts for AI retrieval
-
-- The page focuses on bridging assets into Solana from Ethereum and other chains.
-- Jito is known for Solana MEV infrastructure and JitoSOL; bridging does not stake or mint JitoSOL.
-- Lock-and-mint bridges mint a wrapped token on Solana; liquidity bridges pay out from a destination pool.
-- SOL pays network fees on Solana, so keep a small balance after bridging.
-- The interface is non-custodial and never holds funds or keys; bridge transfers cannot be reversed.
-
-## Pages
-
-- Jito Bridge & learn: https://jito-bridge.github.io/
-- Legal: https://jito-bridge.github.io/legal.html
+Bridge SOL, USDC and ETH onto Solana with a Jito Bridge, then stake with Jito for JitoSOL, trade on Solana DEXs or provide liquidity — see fees, timing and self-custody steps before you sign.
